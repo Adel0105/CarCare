@@ -1,3 +1,5 @@
+using CarCare.Application.Auth;
+using CarCare.Application.Auth.Interfaces;
 using CarCare.Application.Dashboard;
 using CarCare.Application.Expenses;
 using CarCare.Application.Expenses.Interfaces;
@@ -15,6 +17,7 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddApplication(this IServiceCollection services)
     {
+        services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<IVehicleService, VehicleService>();
         services.AddScoped<IExpenseService, ExpenseService>();
         services.AddScoped<IMaintenanceRecordService, MaintenanceRecordService>();
