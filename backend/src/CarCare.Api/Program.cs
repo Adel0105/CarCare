@@ -32,6 +32,9 @@ else
 app.UseStatusCodePages();
 app.UseHttpsRedirection();
 
+app.UseAuthentication();
+app.UseAuthorization();
+
 app.MapControllers();
 app.MapHealthChecks("/api/health");
 

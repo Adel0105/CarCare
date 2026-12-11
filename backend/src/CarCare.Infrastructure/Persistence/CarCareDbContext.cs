@@ -5,6 +5,8 @@ namespace CarCare.Infrastructure.Persistence;
 
 public sealed class CarCareDbContext(DbContextOptions<CarCareDbContext> options) : DbContext(options)
 {
+    public DbSet<User> Users => Set<User>();
+
     public DbSet<Vehicle> Vehicles => Set<Vehicle>();
 
     public DbSet<MaintenanceRecord> MaintenanceRecords => Set<MaintenanceRecord>();
